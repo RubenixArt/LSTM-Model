@@ -1,29 +1,116 @@
-# Entornos Virtuales (MUY IMPORTANTE)
-env_tensorflow/
-.venv/
-venv/
-env/
-bin/
-lib/
-share/
-
-# Python y Jupyter
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
-.ipynb_checkpoints/
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
 .pytest_cache/
 
-# Archivos de sistema (Mac)
+# Jupyter Notebook
+.ipynb_checkpoints
+.jupyter/
+
+# Virtual environments
+venv/
+env/
+env_tensorflow/
+ENV/
+env.bak/
+venv.bak/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 .DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datos y Modelos
+*.h5
+*.pkl
+*.pickle
+*.joblib
+*.model
+*.pt
+saved_models/
+checkpoints/
+models/
+data/raw/
+data/processed/
+*.csv
+*.xlsx
+
+# Outputs y Logs
+outputs/
+logs/
+runs/
+*.log
+
+# Tensorflow
+.tfevents*
+tf_logs/
+wandb/
+
+# Pycache
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE specific files
+.venv/
+.vscode/settings.json
+
+# MacOS
 .AppleDouble
 .LSOverride
-
-# Datos y Modelos (Opcional)
-# Si no quieres subir el CSV por ser muy pesado, quita el '#' de abajo:
-# *.csv
-# *.keras
-# *.h5
-
-# VS Code
-.vscode/
