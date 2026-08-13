@@ -10,176 +10,176 @@ Modelo de **Deep Learning** basado en redes neuronales recurrentes (**LSTM**) pa
 ## 📋 Tabla de Contenidos
 
 - [Características](#características)
-- - [Instalación](#instalación)
-  - - [Uso Rápido](#uso-rápido)
-    - - [Arquitectura del Modelo](#arquitectura-del-modelo)
-      - - [Resultados](#resultados)
-        - - [Estructura del Proyecto](#estructura-del-proyecto)
-          - - [Requisitos Técnicos](#requisitos-técnicos)
-            - - [Contribuciones](#contribuciones)
-              - - [Licencia](#licencia)
-               
-                - ---
+- [Instalación](#instalación)
+- [Uso Rápido](#uso-rápido)
+- [Arquitectura del Modelo](#arquitectura-del-modelo)
+- [Resultados](#resultados)
+- [Estructura del Proyecto](#estructura-del-proyecto)
+- [Requisitos Técnicos](#requisitos-técnicos)
+- [Contribuciones](#contribuciones)
+- [Licencia](#licencia)
 
-                ## ✨ Características
+---
 
-                ✅ **Predicción de radiación solar en tiempo real**
-                ✅ **Arquitectura LSTM optimizada** para volatilidad de energía fotovoltaica
-                ✅ **Feature engineering avanzado** (derivadas, medias móviles)
-                ✅ **Optimizado para Apple Silicon** (Metal acceleration)
-                ✅ **Early stopping** y regularización para evitar sobreajuste
-                ✅ **Métricas interpretables en unidades reales (kW)**
+## ✨ Características
 
-                ---
+✅ **Predicción de radiación solar en tiempo real**  
+✅ **Arquitectura LSTM optimizada** para volatilidad de energía fotovoltaica  
+✅ **Feature engineering avanzado** (derivadas, medias móviles)  
+✅ **Optimizado para Apple Silicon** (Metal acceleration)  
+✅ **Early stopping** y regularización para evitar sobreajuste  
+✅ **Métricas interpretables en unidades reales (kW)**
 
-                ## 🚀 Instalación
+---
 
-                ### Requisitos Previos
-                - Python 3.12+
-                - - Git
-                  - - pip o conda
-                   
-                    - ### Paso 1: Clonar el Repositorio
-                   
-                    - ```bash
-                      git clone https://github.com/RubenixArt/LSTM-Model.git
-                      cd LSTM-Model
-                      ```
+## 🚀 Instalación
 
-                      ### Paso 2: Crear Entorno Virtual
+### Requisitos Previos
+- Python 3.12+
+- Git
+- pip o conda
 
-                      **Con venv (recomendado):**
-                      ```bash
-                      python3 -m venv env_tensorflow
-                      source env_tensorflow/bin/activate  # En Windows: env_tensorflow\Scripts\activate
-                      ```
+### Paso 1: Clonar el Repositorio
 
-                      **Con conda:**
-                      ```bash
-                      conda create -n lstm_solar python=3.12
-                      conda activate lstm_solar
-                      ```
+```bash
+git clone https://github.com/RubenixArt/LSTM-Model.git
+cd LSTM-Model
+```
 
-                      ### Paso 3: Instalar Dependencias
+### Paso 2: Crear Entorno Virtual
 
-                      ```bash
-                      pip install -r requirements.txt
-                      ```
+**Con venv (recomendado):**
+```bash
+python3 -m venv env_tensorflow
+source env_tensorflow/bin/activate  # En Windows: env_tensorflow\Scripts\activate
+```
 
-                      ---
+**Con conda:**
+```bash
+conda create -n lstm_solar python=3.12
+conda activate lstm_solar
+```
 
-                      ## 💡 Uso Rápido
+### Paso 3: Instalar Dependencias
 
-                      ### Ejecutar el Notebook Completo
+```bash
+pip install -r requirements.txt
+```
 
-                      ```bash
-                      jupyter notebook modelo_lstm.ipynb
-                      ```
+---
 
-                      ### Reproducir Resultados
+## 💡 Uso Rápido
 
-                      1. Abre `modelo_lstm.ipynb` en Jupyter
-                      2. 2. Ejecuta todas las celdas en orden
-                         3. 3. Los gráficos y métricas se generarán automáticamente
-                            4. 4. El modelo entrenado se guardará como `best_model.h5`
-                              
-                               5. ---
-                              
-                               6. ## 🏗️ Arquitectura del Modelo
-                              
-                               7. ### Pipeline de Datos
-                              
-                               8. ```
-                                  Datos Históricos (2013-2023)
-                                          ↓
-                                  Ingeniería de Variables
-                                  ├─ Radiación Global (G)
-                                  ├─ Derivada de Radiación (diff_G)
-                                  └─ Media Móvil 3h (G_mean_3h)
-                                          ↓
-                                  Normalización (MinMaxScaler)
-                                          ↓
-                                  Ventanas Temporales (24h)
-                                          ↓
-                                  Partición Train/Test (80/20)
-                                          ↓
-                                  Modelo LSTM
-                                  ```
+### Ejecutar el Notebook Completo
 
-                                  ### Capas del Modelo
+```bash
+jupyter notebook modelo_lstm.ipynb
+```
 
-                                  | Capa | Parámetros | Descripción |
-                                  |------|-----------|-------------|
-                                  | **Input** | (24, 3) | Ventana de 24 horas, 3 variables |
-                                  | **LSTM** | 64 units | Capa de memoria a largo plazo |
-                                  | **Dropout** | 0.2 | Regularización: desactiva 20% de neuronas |
-                                  | **Dense** | 1 neuron | Predicción de potencia (kW) |
-                                  | **Activation** | ReLU | Garantiza valores realistas (≥ 0) |
+### Reproducir Resultados
 
-                                  ---
+1. Abre `modelo_lstm.ipynb` en Jupyter
+2. Ejecuta todas las celdas en orden
+3. Los gráficos y métricas se generarán automáticamente
+4. El modelo entrenado se guardará como `best_model.h5`
 
-                                  ## 📊 Resultados
+---
 
-                                  El modelo se evalúa en **unidades reales (kW)** tras desnormalizar las predicciones.
+## 🏗️ Arquitectura del Modelo
 
-                                  ### Visualizaciones Generadas
+### Pipeline de Datos
 
-                                  - 📈 Gráfico de predicciones vs reales (Test Set)
-                                  - - 📋 Evolución de pérdida durante entrenamiento
-                                    - - 🔍 Análisis de residuos
-                                      - - 🌤️ Predicciones en períodos con alta nubosidad
-                                       
-                                        - ---
+```
+Datos Históricos (2013-2023)
+        ↓
+Ingeniería de Variables
+├─ Radiación Global (G)
+├─ Derivada de Radiación (diff_G)
+└─ Media Móvil 3h (G_mean_3h)
+        ↓
+Normalización (MinMaxScaler)
+        ↓
+Ventanas Temporales (24h)
+        ↓
+Partición Train/Test (80/20)
+        ↓
+Modelo LSTM
+```
 
-                                        ## 📁 Estructura del Proyecto
+### Capas del Modelo
 
-                                        ```
-                                        LSTM-Model/
-                                        ├── modelo_lstm.ipynb                    # Notebook principal
-                                        ├── pvgis_graus_2013_2023_hourly_modificado.csv  # Dataset (10 años)
-                                        ├── requirements.txt                     # Dependencias
-                                        ├── .gitignore                          # Archivos ignorados
-                                        ├── README.md                           # Este archivo
-                                        ├── LICENSE                             # Licencia MIT
-                                        └── CONTRIBUTING.md                     # Guía de contribuciones
-                                        ```
+| Capa | Parámetros | Descripción |
+|------|-----------|-------------|
+| **Input** | (24, 3) | Ventana de 24 horas, 3 variables |
+| **LSTM** | 64 units | Capa de memoria a largo plazo |
+| **Dropout** | 0.2 | Regularización: desactiva 20% de neuronas |
+| **Dense** | 1 neuron | Predicción de potencia (kW) |
+| **Activation** | ReLU | Garantiza valores realistas (≥ 0) |
 
-                                        ---
+---
 
-                                        ## 🔧️ Requisitos Técnicos
+## 📊 Resultados
 
-                                        ### Dependencias Principales
+El modelo se evalúa en **unidades reales (kW)** tras desnormalizar las predicciones.
 
-                                        - **TensorFlow 2.21+** - Framework de Deep Learning
-                                        - - **Pandas 3.0+** - Manipulación de datos
-                                          - - **NumPy 2.4+** - Cálculos numéricos
-                                            - - **Scikit-learn 1.8+** - Escalado y métricas
-                                              - - **Matplotlib 3.10+** - Visualización
-                                               
-                                                - ### Requisitos de Hardware
-                                               
-                                                - - **Recomendado:** 4GB+ RAM
-                                                  - - **CPU:** Intel/AMD o Apple Silicon
-                                                    - - **GPU:** Opcional (CUDA para NVIDIA)
-                                                     
-                                                      - ---
+### Visualizaciones Generadas
 
-                                                      ## 🤝 Contribuciones
+- 📈 Gráfico de predicciones vs reales (Test Set)
+- 📋 Evolución de pérdida durante entrenamiento
+- 🔍 Análisis de residuos
+- 🌤️ Predicciones en períodos con alta nubosidad
 
-                                                      Las contribuciones son bienvenidas. Por favor:
+---
 
-                                                      1. **Fork** el repositorio
-                                                      2. 2. Crea una rama (`git checkout -b feature/mi-mejora`)
-                                                         3. 3. Commit cambios (`git commit -m 'Añade mi mejora'`)
-                                                            4. 4. Push a la rama (`git push origin feature/mi-mejora`)
-                                                               5. 5. Abre un **Pull Request**
-                                                                 
-                                                                  6. ---
-                                                                 
-                                                                  7. ## 📄 Licencia
-                                                                 
-                                                                  8. Este proyecto está bajo licencia **MIT** - ver [LICENSE](LICENSE) para más detalles.
-                                                                 
-                                                                  9. ---
-                                                                 
-                                                                  10. **⭐ Si este proyecto te fue útil, considera dejar una estrella!**
+## 📁 Estructura del Proyecto
+
+```
+LSTM-Model/
+├── modelo_lstm.ipynb                    # Notebook principal
+├── pvgis_graus_2013_2023_hourly_modificado.csv  # Dataset (10 años)
+├── requirements.txt                     # Dependencias
+├── .gitignore                          # Archivos ignorados
+├── README.md                           # Este archivo
+├── LICENSE                             # Licencia MIT
+└── CONTRIBUTING.md                     # Guía de contribuciones
+```
+
+---
+
+## 🔧 Requisitos Técnicos
+
+### Dependencias Principales
+
+- **TensorFlow 2.21+** - Framework de Deep Learning
+- **Pandas 3.0+** - Manipulación de datos
+- **NumPy 2.4+** - Cálculos numéricos
+- **Scikit-learn 1.8+** - Escalado y métricas
+- **Matplotlib 3.10+** - Visualización
+
+### Requisitos de Hardware
+
+- **Recomendado:** 4GB+ RAM
+- **CPU:** Intel/AMD o Apple Silicon
+- **GPU:** Opcional (CUDA para NVIDIA)
+
+---
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Por favor:
+
+1. **Fork** el repositorio
+2. Crea una rama (`git checkout -b feature/mi-mejora`)
+3. Commit cambios (`git commit -m 'Añade mi mejora'`)
+4. Push a la rama (`git push origin feature/mi-mejora`)
+5. Abre un **Pull Request**
+
+---
+
+## 📄 Licencia
+
+Este proyecto está bajo licencia **MIT** - ver [LICENSE](LICENSE) para más detalles.
+
+---
+
+**⭐ Si este proyecto te fue útil, ¡considera dejar una estrella!**
